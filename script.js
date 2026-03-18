@@ -11,11 +11,15 @@ function apagar(){
     display.value = display.value.slice(0, -1);
 }
 
-function calcular(){
+function calcular(callback){
     let display = document.getElementById("display");
     try{
-        display.value = eval(display.value);
+        display.value = callback(display.value);
     }catch{
         display.value = "Erro";
     }
+}
+
+function calcularExpressao(expressao){
+    return eval(expressao);
 }
